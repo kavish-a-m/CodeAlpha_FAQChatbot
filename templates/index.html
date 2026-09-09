@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Intelligent NLP-Powered FAQ Chatbot with TF-IDF Cosine Similarity and Intent Recognition. Built for CodeAlpha AI Internship.">
+    <title>CodeAlpha AI — Intelligent FAQ Chatbot</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar: Knowledge Base & Quick Explorer -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="brand-container">
+                    <div class="brand-icon">
+                        <i class="fa-solid fa-brain-circuit"></i>
+                    </div>
+                    <div class="brand-info">
+                        <h2>AlphaFAQ AI</h2>
+                        <span class="internship-badge"><i class="fa-solid fa-code-branch"></i> CodeAlpha AI Task 2</span>
+                    </div>
+                </div>
+                <button class="icon-btn close-sidebar-btn" id="closeSidebarBtn" title="Close Sidebar">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Quick Action Stats Summary -->
+            <div class="sidebar-stats-card">
+                <div class="stat-mini">
+                    <span class="stat-val" id="sidebarFaqCount">--</span>
+                    <span class="stat-lbl">Indexed FAQs</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-mini">
+                    <span class="stat-val" id="sidebarCategoryCount">--</span>
+                    <span class="stat-lbl">Categories</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-mini">
+                    <span class="stat-val" id="sidebarMatchRate">--%</span>
+                    <span class="stat-lbl">Match Rate</span>
+                </div>
+            </div>
+
+            <!-- FAQ Explorer Search -->
+            <div class="sidebar-search">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="faqSearchInput" placeholder="Search knowledge base..." autocomplete="off">
+            </div>
+
+            <!-- Categories Filter Pills -->
+            <div class="category-filter-section">
+                <div class="section-label">
+                    <span><i class="fa-solid fa-layer-group"></i> Topics</span>
+                    <button class="text-btn" id="resetCategoryFilter">All</button>
+                </div>
+                <div class="category-pills" id="categoryPillsContainer">
+                    <!-- Dynamically populated -->
+                </div>
+            </div>
+
+            <!-- FAQ Item List -->
+            <div class="faq-list-section">
+                <div class="section-label">
+                    <span><i class="fa-solid fa-book-open"></i> Knowledge Base</span>
+                    <span class="badge" id="faqFilteredCount">0</span>
+                </div>
+                <div class="faq-accordion" id="faqAccordionContainer">
+                    <div class="loading-spinner"><i class="fa-solid fa-circle-notch fa-spin"></i> Loading FAQs...</div>
+                </div>
+            </div>
+
+            <!-- Sidebar Footer Controls -->
+            <div class="sidebar-footer">
+                <button class="btn btn-secondary btn-sm" id="openAddFaqModalBtn">
+                    <i class="fa-solid fa-plus"></i> Add New FAQ
+                </button>
+                <button class="btn btn-secondary btn-sm" id="openAnalyticsModalBtn">
+                    <i class="fa-solid fa-chart-pie"></i> NLP Analytics
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="main-chat-container">
+            <!-- Navigation / Top App Header -->
+            <header class="app-header">
+                <div class="header-left">
+                    <button class="icon-btn mobile-menu-btn" id="openSidebarBtn" title="Knowledge Base">
+                        <i class="fa-solid fa-bars-staggered"></i>
+                    </button>
+                    <div class="bot-status-header">
+                        <div class="status-indicator-wrapper">
+                            <div class="avatar-ring">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+                            <span class="online-dot"></span>
+                        </div>
+                        <div class="bot-title-group">
+                            <div class="bot-name">
+                                <h1>CodeAlpha FAQ Bot</h1>
+                                <span class="tag-model">TF-IDF + Cosine NLP</span>
+                            </div>
+                            <p class="bot-subtitle">Online • Natural Language Understanding Active</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <!-- Sound Toggle -->
+                    <button class="icon-btn" id="soundToggleBtn" title="Toggle Sound Effects">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <!-- Text to Speech Auto Read Toggle -->
+                    <button class="icon-btn" id="ttsToggleBtn" title="Toggle Auto Voice (Text-to-Speech)">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </button>
+                    <!-- Theme Selector -->
+                    <button class="icon-btn" id="themeToggleBtn" title="Switch Theme (Dark / Light / Midnight)">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <!-- Clear Chat -->
+                    <button class="icon-btn" id="clearChatBtn" title="Clear Conversation">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                    <!-- Export Chat -->
+                    <button class="icon-btn" id="exportChatBtn" title="Export Conversation">
+                        <i class="fa-solid fa-file-export"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Chat Message Scroll Container -->
+            <div class="chat-messages-container" id="chatMessagesContainer">
+                <!-- Welcome Hero Banner -->
+                <div class="welcome-hero" id="welcomeHero">
+                    <div class="welcome-icon-glow">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h2>Welcome to CodeAlpha Intelligent FAQ Assistant</h2>
+                    <p>Powered by custom NLP tokenization, lemmatization, Sublinear TF-IDF vectorization, and Cosine Similarity semantic matching.</p>
+                    
+                    <!-- Quick Topic Chips -->
+                    <div class="quick-starters-wrapper">
+                        <span class="quick-starter-label"><i class="fa-solid fa-bolt"></i> Popular Questions to try:</span>
+                        <div class="quick-starter-chips">
+                            <button class="chip" data-query="How do I reset my password?">
+                                🔑 Reset password
+                            </button>
+                            <button class="chip" data-query="How can I track my order?">
+                                📦 Track delivery
+                            </button>
+                            <button class="chip" data-query="What is your return policy?">
+                                🔄 Return policy
+                            </button>
+                            <button class="chip" data-query="How does this NLP FAQ chatbot work?">
+                                🤖 How AI matches query
+                            </button>
+                            <button class="chip" data-query="What are the CodeAlpha internship rules?">
+                                🎓 CodeAlpha internship tasks
+                            </button>
+                            <button class="chip" data-query="Enable Two-Factor Authentication (2FA)">
+                                🛡️ Enable 2FA
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Message List Container -->
+                <div class="messages-list" id="messagesList">
+                    <!-- Dynamic message bubbles injected via JavaScript -->
+                </div>
+
+                <!-- Typing indicator -->
+                <div class="typing-indicator-bubble" id="typingIndicator" style="display: none;">
+                    <div class="bot-avatar-small"><i class="fa-solid fa-robot"></i></div>
+                    <div class="typing-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Floating Input Area -->
+            <footer class="chat-input-wrapper">
+                <form class="chat-input-form" id="chatForm">
+                    <!-- Voice Speech Input Button -->
+                    <button type="button" class="voice-btn" id="voiceInputBtn" title="Speak your question (Voice Input)">
+                        <i class="fa-solid fa-microphone"></i>
+                        <span class="pulse-ring"></span>
+                    </button>
+
+                    <!-- Text Area -->
+                    <div class="input-field-container">
+                        <textarea 
+                            id="userInput" 
+                            placeholder="Ask a question in plain English (e.g. 'How can I change my email?')..." 
+                            rows="1" 
+                            autocomplete="off"></textarea>
+                    </div>
+
+                    <!-- Send Button -->
+                    <button type="submit" class="send-btn" id="sendBtn" title="Send Question (Enter)">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+                <div class="input-hint-row">
+                    <span><i class="fa-solid fa-keyboard"></i> Press <strong>Enter</strong> to send • <strong>Shift + Enter</strong> for newline</span>
+                    <span id="nlpStatusIndicator"><i class="fa-solid fa-circle-check text-success"></i> NLTK NLP Ready</span>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Modal: Add New FAQ -->
+    <div class="modal-overlay" id="addFaqModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fa-solid fa-plus-circle text-accent"></i>
+                    <h3>Add Knowledge Base FAQ</h3>
+                </div>
+                <button class="icon-btn modal-close" id="closeAddFaqModalBtn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="addFaqForm" class="modal-body">
+                <div class="form-group">
+                    <label for="newFaqCategory">Category <span class="required">*</span></label>
+                    <input type="text" id="newFaqCategory" list="existingCategoriesList" placeholder="e.g. Account, Orders, General" required>
+                    <datalist id="existingCategoriesList"></datalist>
+                </div>
+                <div class="form-group">
+                    <label for="newFaqQuestion">Primary Question <span class="required">*</span></label>
+                    <input type="text" id="newFaqQuestion" placeholder="e.g. How do I request an invoice?" required>
+                </div>
+                <div class="form-group">
+                    <label for="newFaqPatterns">Alternative Phrasings / Patterns <small>(One per line)</small></label>
+                    <textarea id="newFaqPatterns" rows="3" placeholder="Where is my tax receipt?&#10;Download billing invoice&#10;Print order receipt"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="newFaqAnswer">Detailed Answer <span class="required">*</span></label>
+                    <textarea id="newFaqAnswer" rows="4" placeholder="Enter clear, comprehensive answer..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="newFaqKeywords">Keywords <small>(Comma separated for hybrid boost)</small></label>
+                    <input type="text" id="newFaqKeywords" placeholder="invoice, receipt, billing, pdf, tax">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelAddFaqBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveFaqBtn"><i class="fa-solid fa-floppy-disk"></i> Train & Save FAQ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Analytics & NLP Performance Metrics -->
+    <div class="modal-overlay" id="analyticsModal">
+        <div class="modal-card modal-lg">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fa-solid fa-chart-line text-accent"></i>
+                    <h3>NLP Performance & Chatbot Analytics</h3>
+                </div>
+                <button class="icon-btn modal-close" id="closeAnalyticsModalBtn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="analytics-grid">
+                    <div class="analytics-metric-box">
+                        <span class="metric-num" id="statTotalQueries">0</span>
+                        <span class="metric-lbl">Total Queries</span>
+                    </div>
+                    <div class="analytics-metric-box">
+                        <span class="metric-num text-success" id="statExactMatches">0</span>
+                        <span class="metric-lbl">Exact Matches</span>
+                    </div>
+                    <div class="analytics-metric-box">
+                        <span class="metric-num text-warning" id="statPartialMatches">0</span>
+                        <span class="metric-lbl">Partial Matches</span>
+                    </div>
+                    <div class="analytics-metric-box">
+                        <span class="metric-num text-info" id="statAvgConfidence">0.0%</span>
+                        <span class="metric-lbl">Avg Confidence</span>
+                    </div>
+                </div>
+
+                <div class="analytics-progress-section">
+                    <h4>Resolution Distribution</h4>
+                    <div class="progress-bar-stack">
+                        <div class="bar-segment bar-exact" id="barExact" title="Exact Match" style="width: 0%"></div>
+                        <div class="bar-segment bar-partial" id="barPartial" title="Partial Match" style="width: 0%"></div>
+                        <div class="bar-segment bar-intent" id="barIntent" title="Intent Match" style="width: 0%"></div>
+                        <div class="bar-segment bar-fallback" id="barFallback" title="Fallback" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-legend">
+                        <span class="legend-item"><span class="dot dot-exact"></span> Exact (<span id="legendExact">0%</span>)</span>
+                        <span class="legend-item"><span class="dot dot-partial"></span> Partial (<span id="legendPartial">0%</span>)</span>
+                        <span class="legend-item"><span class="dot dot-intent"></span> Intent (<span id="legendIntent">0%</span>)</span>
+                        <span class="legend-item"><span class="dot dot-fallback"></span> Fallback (<span id="legendFallback">0%</span>)</span>
+                    </div>
+                </div>
+
+                <div class="recent-queries-section">
+                    <h4>Recent Queries Log</h4>
+                    <div class="recent-queries-table-wrapper">
+                        <table class="recent-table">
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>User Query</th>
+                                    <th>Type</th>
+                                    <th>Matched FAQ</th>
+                                    <th>Confidence</th>
+                                    <th>Latency</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentQueriesTbody">
+                                <tr><td colspan="6" class="text-center">No queries logged yet.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

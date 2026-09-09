@@ -1,0 +1,254 @@
+[
+  {
+    "id": "faq_001",
+    "category": "Account & Security",
+    "question": "How do I reset or change my password?",
+    "patterns": [
+      "I forgot my password, how do I reset it?",
+      "How can I change my account password?",
+      "Reset forgotten password",
+      "Unable to log in due to lost password",
+      "Where is the password reset link?",
+      "How do I recover my password?"
+    ],
+    "answer": "To reset your password, click on the **'Forgot Password'** link on the login page. Enter your registered email address, and we will send you a secure password reset link within a few minutes. Follow the link to create a new strong password.",
+    "keywords": ["password", "reset", "forgot", "change", "login", "recover", "credentials"]
+  },
+  {
+    "id": "faq_002",
+    "category": "Account & Security",
+    "question": "How can I enable Two-Factor Authentication (2FA)?",
+    "patterns": [
+      "How do I turn on two factor authentication?",
+      "Enable 2FA on my profile",
+      "Setup Google Authenticator or SMS 2FA",
+      "How to make my account more secure with 2FA?",
+      "Where do I find Two-Factor Authentication settings?"
+    ],
+    "answer": "You can enable Two-Factor Authentication (2FA) by navigating to **Account Settings > Security > Two-Factor Authentication**. Choose between an Authenticator App (like Google Authenticator or Authy) or SMS verification, scan the QR code, and enter the 6-digit confirmation code.",
+    "keywords": ["2fa", "two-factor", "authentication", "security", "authenticator", "otp", "qr code"]
+  },
+  {
+    "id": "faq_003",
+    "category": "Account & Security",
+    "question": "How do I update my profile details or email address?",
+    "patterns": [
+      "Change my registered email",
+      "Update profile information",
+      "How to edit my name or phone number in profile?",
+      "Modify account details",
+      "Where can I change my email address?"
+    ],
+    "answer": "To update your personal details, log in and go to **Profile > Account Settings**. Click 'Edit' next to the information you wish to modify (such as Name, Phone Number, or Email), then save your changes. Changing your email may require verification via a confirmation link.",
+    "keywords": ["profile", "email", "update", "change", "phone", "details", "edit"]
+  },
+  {
+    "id": "faq_004",
+    "category": "Orders & Shipping",
+    "question": "How can I track the delivery status of my order?",
+    "patterns": [
+      "Where is my package?",
+      "Track order status",
+      "How do I know when my order will arrive?",
+      "Check shipment tracking number",
+      "Show me my delivery progress",
+      "Has my order shipped yet?"
+    ],
+    "answer": "Once your order has shipped, you will receive an email with a tracking number and a direct tracking link. You can also view live delivery progress anytime under **My Orders > Track Shipment** in your dashboard.",
+    "keywords": ["track", "order", "shipping", "delivery", "shipment", "package", "status", "courier"]
+  },
+  {
+    "id": "faq_005",
+    "category": "Orders & Shipping",
+    "question": "What are your shipping rates and estimated delivery times?",
+    "patterns": [
+      "How long does delivery take?",
+      "What is the cost of shipping?",
+      "Do you offer free shipping?",
+      "Standard vs express shipping delivery timeframe",
+      "International shipping options and rates"
+    ],
+    "answer": "Standard shipping usually takes **3-5 business days** and is free on orders above $50. Express shipping takes **1-2 business days** at a flat fee of $9.99. International shipping takes **7-14 business days** depending on the destination country.",
+    "keywords": ["shipping", "rates", "delivery time", "cost", "free shipping", "express", "international", "days"]
+  },
+  {
+    "id": "faq_006",
+    "category": "Orders & Shipping",
+    "question": "Can I modify or cancel my order after placing it?",
+    "patterns": [
+      "How do I cancel my order?",
+      "Can I change the delivery address on an existing order?",
+      "Cancel recent purchase",
+      "I ordered the wrong item, can I change it?",
+      "Modify order before dispatch"
+    ],
+    "answer": "You can cancel or modify your order within **1 hour** of placing it by visiting **My Orders > Cancel / Modify**. Once the order has entered the fulfillment or packaging stage, it cannot be edited, but you may request a free return once delivered.",
+    "keywords": ["cancel", "modify", "change", "order", "address", "wrong item", "dispatch"]
+  },
+  {
+    "id": "faq_007",
+    "category": "Returns & Refunds",
+    "question": "What is your return policy and how do I return an item?",
+    "patterns": [
+      "How do I return a product?",
+      "What is the return window?",
+      "Can I return an item if it doesn't fit?",
+      "Return policy details",
+      "How many days do I have to return an item?"
+    ],
+    "answer": "We offer a **30-day hassle-free return policy** from the date of delivery. Items must be unused, in their original condition, and include original packaging and tags. To initiate a return, go to **My Orders > Request Return** to generate a prepaid return label.",
+    "keywords": ["return", "policy", "days", "refund", "exchange", "item", "product", "label"]
+  },
+  {
+    "id": "faq_008",
+    "category": "Returns & Refunds",
+    "question": "How long does it take to receive a refund?",
+    "patterns": [
+      "When will my refund be processed?",
+      "Refund status and timeline",
+      "How many days for money to return to my account?",
+      "I haven't received my refund yet",
+      "Refund to credit card or original payment method"
+    ],
+    "answer": "Once our warehouse inspects the returned item (usually within 2-3 business days of receipt), your refund will be issued. It typically takes **5-7 business days** for the credit to appear on your original payment method depending on your bank.",
+    "keywords": ["refund", "money", "days", "timeline", "bank", "account", "credit card", "processed"]
+  },
+  {
+    "id": "faq_009",
+    "category": "Payments & Billing",
+    "question": "What payment methods and currencies do you accept?",
+    "patterns": [
+      "Which payment options are supported?",
+      "Can I pay with PayPal, Apple Pay, or Credit Card?",
+      "Do you accept UPI, Net Banking, or Debit Cards?",
+      "What currencies can I purchase with?",
+      "Accepted payment gateways"
+    ],
+    "answer": "We accept all major credit and debit cards (**Visa, MasterCard, American Express**), **PayPal, Apple Pay, Google Pay, UPI**, and Net Banking. We support multiple currencies including USD, EUR, GBP, INR, and CAD.",
+    "keywords": ["payment", "methods", "credit card", "paypal", "apple pay", "upi", "currency", "debit"]
+  },
+  {
+    "id": "faq_010",
+    "category": "Payments & Billing",
+    "question": "Where can I download my invoice or billing receipt?",
+    "patterns": [
+      "Download payment invoice",
+      "Get tax receipt for my purchase",
+      "Where can I find my GST / VAT invoice?",
+      "Print order receipt",
+      "Billing history and statement download"
+    ],
+    "answer": "You can download PDF invoices for all your purchases by navigating to **Account > Billing & Invoices** or by clicking the **'Download Invoice'** button next to the specific order in your **Order History**.",
+    "keywords": ["invoice", "receipt", "billing", "download", "pdf", "tax", "gst", "statement"]
+  },
+  {
+    "id": "faq_011",
+    "category": "Technical Support",
+    "question": "What should I do if the website or app is not loading properly?",
+    "patterns": [
+      "Page is not opening or throwing an error",
+      "Website is crashing or slow",
+      "App not working on my device",
+      "Troubleshooting web application bugs",
+      "How to fix white screen or 500 server error?"
+    ],
+    "answer": "Try these quick troubleshooting steps:\n1. Clear your browser cache and cookies.\n2. Disable conflicting browser extensions (or try Incognito/Private mode).\n3. Check your internet connection.\n4. Ensure your browser or app is updated to the latest version.\nIf the problem persists, please contact our support team at **support@codealpha.tech** with a screenshot of the error.",
+    "keywords": ["troubleshoot", "error", "crashing", "slow", "loading", "cache", "bug", "app", "browser"]
+  },
+  {
+    "id": "faq_012",
+    "category": "Technical Support",
+    "question": "Do you provide an API for third-party integrations?",
+    "patterns": [
+      "Is there a REST API available?",
+      "How do I generate an API key?",
+      "Developer documentation and API access",
+      "Can I connect my software via webhook or API?",
+      "API rate limits and endpoints"
+    ],
+    "answer": "Yes, we provide a complete RESTful API with comprehensive Swagger/OpenAPI documentation. To generate your API key, visit **Developer Settings > API Keys**. Rate limits start at 1,000 requests per hour for standard developer plans.",
+    "keywords": ["api", "rest", "integration", "developer", "key", "webhook", "endpoints", "rate limit"]
+  },
+  {
+    "id": "faq_013",
+    "category": "AI & Machine Learning",
+    "question": "How does this NLP FAQ Chatbot work under the hood?",
+    "patterns": [
+      "What algorithm does this chatbot use?",
+      "How does the AI match my questions?",
+      "Explain the Natural Language Processing pipeline",
+      "Tell me about TF-IDF and Cosine Similarity in this bot",
+      "How is intent matching performed?"
+    ],
+    "answer": "This chatbot uses an **advanced Natural Language Processing (NLP)** pipeline:\n1. **Text Preprocessing**: Tokenization, lemmatization with NLTK `WordNetLemmatizer`, punctuation removal, and context-preserving stopword filtering.\n2. **Feature Extraction**: Sublinear TF-IDF (Term Frequency-Inverse Document Frequency) vectorization with unigram, bigram, and trigram representations.\n3. **Semantic Matching**: Cosine similarity computation between the user's vector and indexed FAQ vectors.\n4. **Intent Recognition**: Rule-based & pattern classifier for conversational queries (greetings, feedback, help).\n5. **Confidence Thresholding**: Intelligently triggers direct answers, medium-confidence suggestions, or fallback recommendations.",
+    "keywords": ["nlp", "tfidf", "cosine similarity", "algorithm", "machine learning", "lemmatization", "nltk", "vectorizer", "pipeline"]
+  },
+  {
+    "id": "faq_014",
+    "category": "CodeAlpha Internship",
+    "question": "What are the rules and guidelines for CodeAlpha AI Internship tasks?",
+    "patterns": [
+      "How many tasks do I need to complete for CodeAlpha internship?",
+      "What is required to get the internship certificate?",
+      "CodeAlpha submission criteria and deadlines",
+      "How should I name my GitHub repository for CodeAlpha?",
+      "What are the internship perks?"
+    ],
+    "answer": "For the **CodeAlpha Virtual AI Internship**:\n- **Completion Criteria**: Complete a minimum of **2 or 3 tasks** from the 4 assigned domain tasks.\n- **GitHub Repo Name**: Name your repository `CodeAlpha_ProjectName` (e.g. `CodeAlpha_FAQChatbot`).\n- **Submission**: Share your project on LinkedIn tagging `@CodeAlpha`, post a video explanation with your GitHub repo link, and fill the official Google submission form.\n- **Perks**: Verified Completion Certificate, Unique ID, Letter of Recommendation (performance-based), and placement support.",
+    "keywords": ["codealpha", "internship", "certificate", "tasks", "submission", "github", "linkedin", "perks", "rules"]
+  },
+  {
+    "id": "faq_015",
+    "category": "CodeAlpha Internship",
+    "question": "How can I contact CodeAlpha support or mentorship team?",
+    "patterns": [
+      "CodeAlpha contact information",
+      "How to reach CodeAlpha team for queries?",
+      "CodeAlpha official email and WhatsApp number",
+      "Where do I ask questions about internship tasks?"
+    ],
+    "answer": "You can reach CodeAlpha through:\n- **Website**: www.codealpha.tech\n- **Email**: support@codealpha.tech or services@codealpha.tech / services.codealpha@gmail.com\n- **WhatsApp**: +91 9336576683\n- **Official WhatsApp Group**: Check the group link shared in your onboarding email.",
+    "keywords": ["contact", "support", "email", "whatsapp", "mentorship", "reach", "codealpha"]
+  },
+  {
+    "id": "faq_016",
+    "category": "General",
+    "question": "What customer support channels are available and what are your operating hours?",
+    "patterns": [
+      "What are your customer service hours?",
+      "How can I talk to a human agent?",
+      "Is live chat support available 24/7?",
+      "Customer care helpline number",
+      "When is support open?"
+    ],
+    "answer": "Our AI Chatbot is available **24/7/365** for instant answers. Human support agents are available **Monday through Friday, 8:00 AM to 8:00 PM EST** via Live Chat and Email (`support@codealpha.tech`). Average response time is under 15 minutes during business hours.",
+    "keywords": ["customer support", "hours", "human agent", "live chat", "phone", "helpline", "24/7", "contact"]
+  },
+  {
+    "id": "faq_017",
+    "category": "General",
+    "question": "How do you protect my data and privacy?",
+    "patterns": [
+      "Is my personal data safe with you?",
+      "Privacy policy overview",
+      "Do you share my information with third parties?",
+      "GDPR and data compliance policies",
+      "How is user data encrypted?"
+    ],
+    "answer": "We adhere to strict data privacy standards including **GDPR and CCPA** compliance. All sensitive data is encrypted in transit using **TLS 1.3** and at rest using **AES-256** encryption. We never sell or share your personal data with unauthorized third parties.",
+    "keywords": ["privacy", "data", "gdpr", "security", "encryption", "safe", "compliance", "policy"]
+  },
+  {
+    "id": "faq_018",
+    "category": "Account & Security",
+    "question": "How do I delete or deactivate my account?",
+    "patterns": [
+      "I want to delete my account permanently",
+      "How to close my user profile?",
+      "Deactivate my account and wipe data",
+      "Remove all my personal data from the system"
+    ],
+    "answer": "To permanently delete your account, visit **Account Settings > Privacy & Data > Delete Account**. Please note that account deletion is irreversible and will remove your profile history, saved preferences, and order records.",
+    "keywords": ["delete", "account", "deactivate", "close", "remove", "wipe", "data"]
+  }
+]

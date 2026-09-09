@@ -1,0 +1,93 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "hi",
+        "hello",
+        "hey",
+        "good morning",
+        "good afternoon",
+        "good evening",
+        "greetings",
+        "howdy",
+        "what's up",
+        "hey there",
+        "hola"
+      ],
+      "responses": [
+        "Hello! 👋 I am your intelligent **FAQ Assistant**. How can I help you today?",
+        "Hi there! Welcome. Feel free to ask me any question or choose from the suggested topics below! 😊",
+        "Greetings! How can I assist you with your queries today?"
+      ]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": [
+        "bye",
+        "goodbye",
+        "see you later",
+        "catch you later",
+        "talk to you soon",
+        "have a good day",
+        "exit",
+        "quit"
+      ],
+      "responses": [
+        "Goodbye! Have a wonderful day ahead! 👋",
+        "See you later! Feel free to return whenever you need assistance. 😊",
+        "Take care! Don't hesitate to reach out if you have more questions."
+      ]
+    },
+    {
+      "tag": "gratitude",
+      "patterns": [
+        "thank you",
+        "thanks",
+        "thanks a lot",
+        "thank you so much",
+        "much appreciated",
+        "that helped",
+        "awesome thanks",
+        "great help"
+      ],
+      "responses": [
+        "You're very welcome! Glad I could help! 😊",
+        "Happy to assist! Let me know if there's anything else you'd like to know.",
+        "Anytime! Feel free to ask if you have more questions."
+      ]
+    },
+    {
+      "tag": "bot_identity",
+      "patterns": [
+        "who are you",
+        "what is your name",
+        "what are you",
+        "tell me about yourself",
+        "who made you",
+        "are you a human or a bot",
+        "are you an ai"
+      ],
+      "responses": [
+        "I am an **NLP-Powered FAQ Chatbot** developed by **Kavish A M** for the **CodeAlpha AI Internship**. I use Natural Language Processing, TF-IDF vectorization, and Cosine Similarity to find answers to your questions.",
+        "I am your AI FAQ Assistant, built with Python, NLTK, and Scikit-Learn to answer questions about orders, accounts, security, billing, and the CodeAlpha internship."
+      ]
+    },
+    {
+      "tag": "help",
+      "patterns": [
+        "help",
+        "what can you do",
+        "how does this work",
+        "how to use this chatbot",
+        "show me categories",
+        "what can i ask",
+        "features",
+        "commands"
+      ],
+      "responses": [
+        "You can ask me questions about:\n- 🔐 **Account & Security** (Password reset, 2FA, profile update)\n- 📦 **Orders & Shipping** (Tracking, delivery timelines, cancellation)\n- 🔄 **Returns & Refunds** (Return policy, refund timeline)\n- 💳 **Payments & Billing** (Accepted methods, invoice download)\n- 💻 **Tech & API** (Troubleshooting, REST API)\n- 🤖 **AI Pipeline** (How TF-IDF and NLP matching works)\n- 🎓 **CodeAlpha Internship** (Rules, tasks, contact information)\n\nType your question directly or click any suggestion pill!"
+      ]
+    }
+  ]
+}
